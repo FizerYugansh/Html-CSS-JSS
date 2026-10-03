@@ -12,6 +12,19 @@
         background: linear-gradient(135deg, #f5f1e8, #dce7e1);
         font-family: Arial, sans-serif;
         }
+    /* Example basic CSS additions required */
+img, video {
+  max-width: 100%;
+  height: auto;
+}
+
+
+@media (max-width: 768px) {
+  /* Dynamic layout adjustments for mobile/tablet */
+  .navigation {
+    flex-direction: column;
+  }
+}
     .Video-section {
         position: relative;
         background: #e8e4dc;
@@ -42,15 +55,22 @@
         border: 3px solid grey;
         border-radius: 10px;
     }
-    .video-caption {
+.video-caption {
         position: absolute;
-        bottom: 160px;
-        left: 500px;
-        background-color: rgba(0, 0, 0, 0.5);
+        bottom: -50px; /* Sits cleanly inside the bottom edge above controls */
+        left: 50%; /* Centers caption horizontally */
+        transform: translateX(-50%); /* Ensures exact center alignment */
+        background-color: rgba(0, 0, 0, 0.65); /* Dark transparent backdrop */
         color: #fff;
-        padding: 5px 10px;
-        border-radius: 5px;
+        padding: 8px 18px;
+        border-radius: 6px;
+        font-size: 1rem;
+        letter-spacing: 0.5px;
+        backdrop-filter: blur(4px); /* Adds a subtle blur behind caption text */
+        white-space: nowrap;
+        pointer-events: none; /* Prevents caption box from blocking video clicks */
     }
+    
     .content {
         margin-top: 20px;
         padding: 20px;
@@ -89,11 +109,19 @@
     font-weight: bold;
     margin-bottom: 10px;    
 }
+.video-container {
+        position: relative; /* Anchors the absolute caption relative to the video box */
+        display: inline-block;
+        width: 100%;
+        max-width: 1100px; /* Makes the video significantly bigger on desktop */
+        margin: 0 auto;
+}
 .card
 
     </style>
 </head>
 <body>
+<div class="container-fluid p-0">
     <header>
         <h1 style="text-align: center;">Aethal & Vine</h1>
         <nav class="navbar">
@@ -156,15 +184,16 @@
             </div>
             </div>
                 
-                <section class="Seasonal Experiences">
+                <section class="px-3 py-5 bg-light">
+                <div class="container">
 
-                    <div class="Seasonal-Intro">
+                    <div class="text-center mb-5">
                     <h3>Seasonal Experiences</h3>
                     <p>Across the Aethal & Vine world, discover new and noteworthy experiences that provide an authentic connection to the soul of a place.</p>
                     </div>
 
-                    <div class="Seasonal-Cards">
-                        <div class="Seasonal-Card 1">
+                    <div class="row g-4">
+                        <div class="col-12 col-md-6 col-lg-4">
                             <img src="Amanemu--Japan---drone-shot-of-resort.tif--1-.jpeg" alt="Japan journey with Aethal & Vine">
                             <br>
                             <span class="caption">SEASONAL ADVENTURES</span>
@@ -173,7 +202,7 @@
                             <a href="discovermore.html"  class="discover">Discover More</a>
                         </div>
                         <br>
-                        <div class="Seasonal-Card 2">
+                        <div class="col-12 col-md-6 col-lg-4">
                             <img src="Amanzoe--Greece---Art-Exhibit--Alexandra-Athanassiades---11-.jpeg" alt="Amazoe, Greece">
                             <br>
                             <span class="caption">Amazoe, Greece</span>
@@ -185,7 +214,7 @@
                             <a href="discovermore.html"  class="discover">Discover More</a>
                         </div>
                         <br>
-                            <div class="Seasonal-Card 3">
+                            <div class="col-12 col-md-6 col-lg-4">
                             <img src="Gemini_Generated_Image_2pdtbw2pdtbw2pdt.jpeg" width="697" height="697" alt="Wellness">
                             <br>
                             <span class="caption">WELLNESS RETREATS</span>
@@ -194,7 +223,7 @@
                             <a href="discovermore.html"  class="discover">Discover More</a>
                             </div>
                     </div>
-                
+                </div>
                 </section>
             </div>
         </section>
@@ -345,6 +374,10 @@ privacy, generous space and unrivalled access to extraordinary locations.</p>
 
         </div>
     </div>
+    
 </footer>
+</div>
+</div>
+</div>
 </body>
 </html>
