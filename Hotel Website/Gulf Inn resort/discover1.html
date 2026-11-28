@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8"/>
+        <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+        <title>Discover 01 | Gulf Inn Resort</title>
+        <link href="GulfInn.png" rel="icon" type="image/png"/>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+        <style>
+            :root {
+                --ivory: #F7F3EA; --stone: #E8E3D8; --sage: #DCE4DC; --olive: #3E473D;
+                --charcoal: #252724; --muted: #4F554D; --muted-2: #6B7169; --champagne: #A68B61;
+                --line: rgba(62, 71, 61, 0.18);
+            }
+            html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+            body { background: var(--ivory); color: var(--charcoal); font-family: Arial, sans-serif; line-height: 1.65; overflow-x: hidden; }
+            h1, h2, h3, h4, h5, h6 { color: var(--charcoal); }
+            p { color: var(--muted); }
+            .text-secondary { color: var(--muted-2) !important; }
+            header { position: sticky; top: 0; z-index: 1000; }
+            .navbar {
+                background-color: rgba(247, 243, 234, 0.96); justify-content: center; display: flex; flex-wrap: nowrap;
+                padding: 10px 18px; border-bottom: 1px solid var(--line); box-shadow: 0 2px 14px rgba(37, 39, 36, 0.06);
+                backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+            }
+            .navbar-brand { color: var(--charcoal) !important; font-size: 1.15rem; font-weight: 600; letter-spacing: 2px; white-space: nowrap; margin-right: 28px; flex-shrink: 0; }
+            .navbar-nav { display: flex; flex-direction: row; flex-wrap: nowrap; gap: 8px; overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none; }
+            .navbar-nav::-webkit-scrollbar { display: none; }
+            .nav-link { position: relative; color: var(--muted) !important; font-size: 0.78rem; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; padding: 8px 13px !important; white-space: nowrap; transition: color 0.25s ease; }
+            .nav-link::after { content: ""; position: absolute; left: 13px; right: 13px; bottom: 3px; height: 1px; background-color: var(--champagne); transform: scaleX(0); transform-origin: center; transition: transform 0.25s ease; }
+            .nav-link:hover, .nav-link:focus { color: var(--olive) !important; }
+            .nav-link:hover::after, .nav-link:focus::after { transform: scaleX(1); }
+            .page-shell { padding: 80px 0 90px; }
+            .eyebrow { display: inline-block; color: var(--champagne); font-size: 0.72rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 14px; }
+            .section-block { padding: 70px 0; border-top: 1px solid rgba(62, 71, 61, 0.14); }
+            .section-soft { background: var(--sage); }
+            .content-card { background: rgba(247, 243, 234, 0.82); border: 1px solid var(--line); padding: 30px; height: 100%; }
+            .content-card h3 { font-weight: 500; margin-bottom: 12px; }
+            .number { color: var(--champagne); font-size: 0.75rem; font-weight: 700; letter-spacing: 1.5px; margin-bottom: 15px; }
+            .discover, .btn-olive {
+                display: inline-block; margin-top: 12px; padding: 10px 20px; background: var(--olive); color: var(--ivory) !important;
+                text-decoration: none; border: 1px solid var(--olive); border-radius: 4px; text-align: center; transition: all 0.25s ease;
+            }
+            .discover:hover, .discover:focus, .btn-olive:hover, .btn-olive:focus { background: var(--champagne); border-color: var(--champagne); color: #fff !important; transform: translateY(-1px); }
+            .btn-outline-olive { display: inline-block; padding: 10px 20px; background: transparent; color: var(--olive) !important; text-decoration: none; border: 1px solid var(--olive); border-radius: 4px; transition: all 0.25s ease; }
+            .btn-outline-olive:hover, .btn-outline-olive:focus { background: var(--olive); color: var(--ivory) !important; }
+            footer { background: var(--ivory); border-top: 1px solid var(--line); }
+            footer a { color: var(--muted) !important; text-decoration: none; }
+            footer a:hover, footer a:focus { color: var(--olive) !important; }
+            .quote { border-left: 2px solid var(--champagne); padding-left: 20px; font-size: 1.08rem; color: var(--charcoal); }
+        </style>
+    </head>
+    <body>
+        <div class="container-fluid p-0">
+            <header>
+                <nav class="navbar navbar-expand-sm">
+                    <a class="navbar-brand" href="index.html">Gulf Inn Resort</a>
+                    <ul class="navbar-nav">
+                        <li class="nav-item"><a class="nav-link" href="contact.html">Contact Us</a></li>
+                        <li class="nav-item"><a class="nav-link" href="rooms.html">Rooms</a></li>
+                        <li class="nav-item"><a class="nav-link" href="amenities.html">Amenities</a></li>
+                        <li class="nav-item"><a class="nav-link" href="booking.html">Booking</a></li>
+                    </ul>
+                </nav>
+            </header>
+            <main>
+                <section class="page-shell">
+                    <div class="container">
+                        <div class="row g-5 align-items-end">
+                            <div class="col-lg-8">
+                                <span class="eyebrow">Discover 01 &middot; City Itineraries</span>
+                                <h1 class="display-4 fw-normal">Dubai Heritage Journey</h1>
+                                <p class="lead">An immersive local itinerary built around culture, modern design, and Oud Metha's central charm.</p>
+                            </div>
+                            <div class="col-lg-4">
+                                <div class="number">THE IDEA</div>
+                                <p>Explore the city seamlessly. Nothing is rushed; each destination offers a unique perspective on Dubai's rich heritage.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="section-block section-soft">
+                    <div class="container">
+                        <div class="row g-4">
+                            <div class="col-md-4">
+                                <div class="content-card">
+                                    <div class="number">DAY 01</div>
+                                    <h3>Cultural Roots</h3>
+                                    <p>Begin with historic districts, traditional souks, and a quiet morning coffee in old Dubai.</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="content-card">
+                                    <div class="number">DAY 02</div>
+                                    <h3>Modern Horizons</h3>
+                                    <p>Move toward downtown architecture, contemporary galleries, and world-class dining.</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="content-card">
+                                    <div class="number">DAY 03</div>
+                                    <h3>The Evening Skyline</h3>
+                                    <p>Return slowly for a relaxed dinner, scenic city views, and an unhurried night at the resort.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="section-block">
+                    <div class="container">
+                        <p class="quote">Some destinations are remembered by what you saw. Others by how comfortably you rested while you were there.</p>
+                        <div class="mt-4">
+                            <a class="btn-outline-olive" href="discovermore.html">Back to Discover More</a>
+                            <a class="discover ms-2" href="index.html">Return Home</a>
+                        </div>
+                    </div>
+                </section>
+            </main>
+            <footer class="pt-5 pb-4">
+                <div class="container">
+                    <div class="row g-4 align-items-start">
+                        <div class="col-md-5">
+                            <span class="eyebrow">Gulf Inn Resort</span>
+                            <h3 class="fw-normal">A quieter way to stay.</h3>
+                            <p class="text-secondary">A contemporary luxury experience in Dubai shaped around comfort, privacy and seamless hospitality.</p>
+                        </div>
+                        <div class="col-md-3">
+                            <h4 class="h6 mb-3">Explore</h4>
+                            <div class="d-grid gap-2 small">
+                                <a href="rooms.html">Rooms &amp; Suites</a>
+                                <a href="amenities.html">Amenities</a>
+                                <a href="booking.html">Booking</a>
+                                <a href="discovermore.html">Discover More</a>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <h4 class="h6 mb-3">Connect</h4>
+                            <p class="small text-secondary mb-3">For reservations and enquiries, our guest team is available throughout the day.</p>
+                            <a class="btn-outline-olive" href="contact.html">Contact Us</a>
+                        </div>
+                    </div>
+                    <hr class="my-4" style="border-color: rgba(62,71,61,0.18);"/>
+                    <div class="d-flex flex-column flex-md-row justify-content-between gap-2 small text-secondary">
+                        <span>&copy; 2026 Gulf Inn Resort</span>
+                        <a href="index.html">Return to Home</a>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </body>
+</html>

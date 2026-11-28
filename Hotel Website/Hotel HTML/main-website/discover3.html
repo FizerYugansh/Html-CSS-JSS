@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8"/>
+        <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+        <title>
+            Discover 03 | Aethal &amp; Vine
+        </title>
+        <link href="Aethal.png" rel="icon" type="image/png"/>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+        <style>
+            :root {
+                --ivory: #F7F3EA;
+                --stone: #E8E3D8;
+                --sage: #DCE4DC;
+                --olive: #3E473D;
+                --charcoal: #252724;
+                --muted: #4F554D;
+                --muted-2: #6B7169;
+                --champagne: #A68B61;
+                --line: rgba(62, 71, 61, 0.18);
+}
+
+html {
+                scroll-behavior: smooth;
+                scroll-padding-top: 76px;
+}
+
+body {
+                background: var(--ivory);
+                color: var(--charcoal);
+                font-family: Arial, sans-serif;
+                line-height: 1.65;
+                overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 { color: var(--charcoal); }
+p { color: var(--muted); }
+.text-secondary { color: var(--muted-2) !important; }
+.bg-light { background-color: var(--stone) !important; }
+
+header {
+                position: sticky;
+                top: 0;
+                z-index: 1000;
+}
+
+.navbar {
+                background-color: rgba(247, 243, 234, 0.96);
+                justify-content: center;
+                display: flex;
+                flex-wrap: nowrap;
+                padding: 10px 18px;
+                border-bottom: 1px solid var(--line);
+                box-shadow: 0 2px 14px rgba(37, 39, 36, 0.06);
+                backdrop-filter: blur(10px);
+                -webkit-backdrop-filter: blur(10px);
+}
+
+.navbar-brand {
+                color: var(--charcoal) !important;
+                font-size: 1.15rem;
+                font-weight: 600;
+                letter-spacing: 2px;
+                white-space: nowrap;
+                margin-right: 28px;
+                flex-shrink: 0;
+}
+
+.navbar-nav {
+                display: flex;
+                flex-direction: row;
+                flex-wrap: nowrap;
+                gap: 8px;
+                overflow-x: auto;
+                scrollbar-width: none;
+                -ms-overflow-style: none;
+}
+.navbar-nav::-webkit-scrollbar { display: none; }
+
+.nav-link {
+                position: relative;
+                color: var(--muted) !important;
+                font-size: 0.78rem;
+                font-weight: 600;
+                letter-spacing: 1.4px;
+                text-transform: uppercase;
+                padding: 8px 13px !important;
+                white-space: nowrap;
+                transition: color 0.25s ease;
+}
+
+.nav-link::after {
+                content: "";
+                position: absolute;
+                left: 13px;
+                right: 13px;
+                bottom: 3px;
+                height: 1px;
+                background-color: var(--champagne);
+                transform: scaleX(0);
+                transform-origin: center;
+                transition: transform 0.25s ease;
+}
+.nav-link:hover, .nav-link:focus { color: var(--olive) !important; }
+.nav-link:hover::after, .nav-link:focus::after { transform: scaleX(1); }
+
+.page-shell { padding: 80px 0 90px; }
+.eyebrow {
+                display: inline-block;
+                color: var(--champagne);
+                font-size: 0.72rem;
+                font-weight: 700;
+                letter-spacing: 2px;
+                text-transform: uppercase;
+                margin-bottom: 14px;
+}
+
+.hero-copy { max-width: 850px; margin: 0 auto; text-align: center; }
+.hero-copy h1 {
+                font-weight: 400;
+                letter-spacing: -0.5px;
+                font-size: clamp(2.3rem, 5vw, 4.5rem);
+                margin-bottom: 18px;
+}
+.hero-copy p { max-width: 700px; margin: 0 auto; }
+
+.section-block {
+                padding: 70px 0;
+                border-top: 1px solid rgba(62, 71, 61, 0.14);
+}
+.section-soft { background: var(--sage); }
+.section-stone { background: var(--stone); }
+
+.content-card {
+                background: rgba(247, 243, 234, 0.82);
+                border: 1px solid var(--line);
+                padding: 30px;
+                height: 100%;
+}
+.content-card h3 { font-weight: 500; margin-bottom: 12px; }
+
+.number {
+                color: var(--champagne);
+                font-size: 0.75rem;
+                font-weight: 700;
+                letter-spacing: 1.5px;
+                margin-bottom: 15px;
+}
+
+.price { color: var(--olive); font-size: 1.55rem; font-weight: 700; }
+.meta { color: var(--muted-2); font-size: 0.86rem; }
+
+.rule {
+                width: 58px;
+                height: 1px;
+                background: var(--champagne);
+                margin: 20px auto;
+}
+
+.discover, .btn-olive {
+                display: inline-block;
+                margin-top: 12px;
+                padding: 10px 20px;
+                background: var(--olive);
+                color: var(--ivory) !important;
+                text-decoration: none;
+                border: 1px solid var(--olive);
+                border-radius: 4px;
+                text-align: center;
+                transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+.discover:hover, .discover:focus, .btn-olive:hover, .btn-olive:focus {
+                background: var(--champagne);
+                border-color: var(--champagne);
+                color: #fff !important;
+                transform: translateY(-1px);
+}
+.btn-outline-olive {
+                display: inline-block;
+                padding: 10px 20px;
+                background: transparent;
+                color: var(--olive) !important;
+                text-decoration: none;
+                border: 1px solid var(--olive);
+                border-radius: 4px;
+                transition: all 0.25s ease;
+}
+.btn-outline-olive:hover, .btn-outline-olive:focus {
+                background: var(--olive);
+                color: var(--ivory) !important;
+}
+
+.back-home {
+                text-align: center;
+                padding: 50px 20px;
+                background: var(--olive);
+}
+.back-home p { color: rgba(247,243,234,0.78); margin-bottom: 14px; }
+.back-home h2 { color: var(--ivory); font-weight: 400; }
+
+footer { background: var(--ivory); border-top: 1px solid var(--line); }
+footer a { color: var(--muted) !important; text-decoration: none; }
+footer a:hover, footer a:focus { color: var(--olive) !important; }
+
+.form-control, .form-select {
+                border: 1px solid rgba(62, 71, 61, 0.28);
+                border-radius: 0;
+                background: rgba(255,255,255,0.5);
+                padding: 11px 12px;
+}
+.form-control:focus, .form-select:focus {
+                border-color: var(--champagne);
+                box-shadow: 0 0 0 0.15rem rgba(166,139,97,0.15);
+}
+
+.quote {
+                border-left: 2px solid var(--champagne);
+                padding-left: 20px;
+                font-size: 1.08rem;
+                color: var(--charcoal);
+}
+
+@media (max-width: 768px) {
+                .navbar { justify-content: flex-start; padding-left: 12px; padding-right: 12px; }
+                .navbar-brand { margin-right: 14px; letter-spacing: 1.5px; }
+                .nav-link { padding-left: 10px !important; padding-right: 10px !important; }
+                .nav-link::after { left: 10px; right: 10px; }
+                .page-shell { padding: 55px 0 65px; }
+                .content-card { padding: 24px; }
+}
+        </style>
+    </head>
+    <body>
+        <div class="container-fluid p-0">
+            <header>
+                <nav class="navbar navbar-expand-sm">
+                    <a class="navbar-brand" href="index.html">
+                        Aethal &amp; Vine
+                    </a>
+                    <ul class="navbar-nav">
+                        <li class="nav-item">
+                            <a class="nav-link" href="contact.html">
+                                Contact Us
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="rooms.html">
+                                Rooms
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="amenities.html">
+                                Amenities
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="booking.html">
+                                Booking
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </header>
+            <main>
+                <section class="page-shell section-soft">
+                    <div class="container">
+                        <div class="hero-copy">
+                            <span class="eyebrow">
+                                Discover 03 &middot; Wellness Retreats
+                            </span>
+                            <h1>
+                                Three days to return to your rhythm.
+                            </h1>
+                            <p>
+                                A compact wellness programme built around sleep, movement, nourishment and intentional quiet.
+                            </p>
+                            <div class="rule">
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="section-block">
+                    <div class="container">
+                        <div class="row g-4">
+                            <div class="col-12 col-lg-3">
+                                <div class="content-card">
+                                    <div class="number">
+                                        DAY 01
+                                    </div>
+                                    <h3>
+                                        Reset
+                                    </h3>
+                                    <p>
+                                        Arrive, settle in and let the pace of the outside world soften.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="col-12 col-lg-3">
+                                <div class="content-card">
+                                    <div class="number">
+                                        DAY 02
+                                    </div>
+                                    <h3>
+                                        Restore
+                                    </h3>
+                                    <p>
+                                        Movement, treatment and nourishing meals designed around balance.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="col-12 col-lg-3">
+                                <div class="content-card">
+                                    <div class="number">
+                                        DAY 03
+                                    </div>
+                                    <h3>
+                                        Reconnect
+                                    </h3>
+                                    <p>
+                                        Time outdoors, guided reflection and space for your own priorities.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="col-12 col-lg-3">
+                                <div class="content-card">
+                                    <div class="number">
+                                        TAKE HOME
+                                    </div>
+                                    <h3>
+                                        Continue
+                                    </h3>
+                                    <p>
+                                        Leave with simple rituals you can carry into everyday life.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="section-block section-stone">
+                    <div class="container">
+                        <div class="row g-5 align-items-center">
+                            <div class="col-md-5">
+                                <span class="eyebrow">
+                                    The principle
+                                </span>
+                                <h2 class="fw-normal">
+                                    Wellness without performance.
+                                </h2>
+                            </div>
+                            <div class="col-md-7">
+                                <p class="quote">
+                                    The goal is not to become a different person in three days. It is to make enough space to hear yourself again.
+                                </p>
+                                <div class="mt-4">
+                                    <a class="btn-outline-olive" href="discovermore.html">
+                                        Back to Discover More
+                                    </a>
+                                    <a class="discover ms-2" href="index.html">
+                                        Return Home
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+            <footer class="pt-5 pb-4">
+                <div class="container">
+                    <div class="row g-4 align-items-start">
+                        <div class="col-md-5">
+                            <span class="eyebrow">
+                                Aethal &amp; Vine
+                            </span>
+                            <h3 class="fw-normal">
+                                A quieter way to stay.
+                            </h3>
+                            <p class="text-secondary">
+                                A fictional luxury retreat shaped around nature, privacy and slow experiences.
+                            </p>
+                        </div>
+                        <div class="col-md-3">
+                            <h4 class="h6 mb-3">
+                                Explore
+                            </h4>
+                            <div class="d-grid gap-2 small">
+                                <a href="rooms.html">
+                                    Rooms &amp; Suites
+                                </a>
+                                <a href="amenities.html">
+                                    Amenities
+                                </a>
+                                <a href="booking.html">
+                                    Booking
+                                </a>
+                                <a href="discovermore.html">
+                                    Discover More
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <h4 class="h6 mb-3">
+                                Connect
+                            </h4>
+                            <p class="small text-secondary mb-3">
+                                For reservations and enquiries, our guest team is available throughout the day.
+                            </p>
+                            <a class="btn-outline-olive" href="contact.html">
+                                Contact Us
+                            </a>
+                        </div>
+                    </div>
+                    <hr class="my-4" style="border-color: rgba(62,71,61,0.18);"/>
+                    <div class="d-flex flex-column flex-md-row justify-content-between gap-2 small text-secondary">
+                        <span>
+                            &copy; 2026 Aethal &amp; Vine
+                        </span>
+                        <a href="index.html">
+                            Return to Home
+                        </a>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </body>
+</html>

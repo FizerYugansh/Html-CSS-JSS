@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8"/>
+        <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+        <title>
+            Contact | Gulf Inn Resort
+        </title>
+        <link href="GulfInn.png" rel="icon" type="image/png"/>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+        <style>
+            :root {
+                --ivory: #F7F3EA;
+                --stone: #E8E3D8;
+                --sage: #DCE4DC;
+                --olive: #3E473D;
+                --charcoal: #252724;
+                --muted: #4F554D;
+                --muted-2: #6B7169;
+                --champagne: #A68B61;
+                --line: rgba(62, 71, 61, 0.18);
+            }
+            html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+            body { background: var(--ivory); color: var(--charcoal); font-family: Arial, sans-serif; line-height: 1.65; overflow-x: hidden; }
+            h1, h2, h3, h4, h5, h6 { color: var(--charcoal); }
+            p { color: var(--muted); }
+            .text-secondary { color: var(--muted-2) !important; }
+            .bg-light { background-color: var(--stone) !important; }
+            header { position: sticky; top: 0; z-index: 1000; }
+            .navbar {
+                background-color: rgba(247, 243, 234, 0.96);
+                justify-content: center;
+                display: flex;
+                flex-wrap: nowrap;
+                padding: 10px 18px;
+                border-bottom: 1px solid var(--line);
+                box-shadow: 0 2px 14px rgba(37, 39, 36, 0.06);
+                backdrop-filter: blur(10px);
+                -webkit-backdrop-filter: blur(10px);
+            }
+            .navbar-brand { color: var(--charcoal) !important; font-size: 1.15rem; font-weight: 600; letter-spacing: 2px; white-space: nowrap; margin-right: 28px; flex-shrink: 0; }
+            .navbar-nav { display: flex; flex-direction: row; flex-wrap: nowrap; gap: 8px; overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none; }
+            .navbar-nav::-webkit-scrollbar { display: none; }
+            .nav-link {
+                position: relative;
+                color: var(--muted) !important;
+                font-size: 0.78rem;
+                font-weight: 600;
+                letter-spacing: 1.4px;
+                text-transform: uppercase;
+                padding: 8px 13px !important;
+                white-space: nowrap;
+                transition: color 0.25s ease;
+            }
+            .nav-link::after {
+                content: "";
+                position: absolute;
+                left: 13px;
+                right: 13px;
+                bottom: 3px;
+                height: 1px;
+                background-color: var(--champagne);
+                transform: scaleX(0);
+                transform-origin: center;
+                transition: transform 0.25s ease;
+            }
+            .nav-link:hover, .nav-link:focus { color: var(--olive) !important; }
+            .nav-link:hover::after, .nav-link:focus::after { transform: scaleX(1); }
+            .page-shell { padding: 80px 0 90px; }
+            .eyebrow { display: inline-block; color: var(--champagne); font-size: 0.72rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 14px; }
+            .hero-copy { max-width: 850px; margin: 0 auto; text-align: center; }
+            .hero-copy h1 { font-weight: 400; letter-spacing: -0.5px; font-size: clamp(2.3rem, 5vw, 4.5rem); margin-bottom: 18px; }
+            .hero-copy p { max-width: 700px; margin: 0 auto; }
+            .section-block { padding: 70px 0; border-top: 1px solid rgba(62, 71, 61, 0.14); }
+            .section-soft { background: var(--sage); }
+            .section-stone { background: var(--stone); }
+            .content-card { background: rgba(247, 243, 234, 0.82); border: 1px solid var(--line); padding: 30px; height: 100%; }
+            .content-card h3 { font-weight: 500; margin-bottom: 12px; }
+            .number { color: var(--champagne); font-size: 0.75rem; font-weight: 700; letter-spacing: 1.5px; margin-bottom: 15px; }
+            .rule { width: 58px; height: 1px; background: var(--champagne); margin: 20px auto; }
+            .discover, .btn-olive {
+                display: inline-block;
+                margin-top: 12px;
+                padding: 10px 20px;
+                background: var(--olive);
+                color: var(--ivory) !important;
+                text-decoration: none;
+                border: 1px solid var(--olive);
+                border-radius: 4px;
+                text-align: center;
+                transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+            }
+            .discover:hover, .discover:focus, .btn-olive:hover, .btn-olive:focus { background: var(--champagne); border-color: var(--champagne); color: #fff !important; transform: translateY(-1px); }
+            .btn-outline-olive {
+                display: inline-block;
+                padding: 10px 20px;
+                background: transparent;
+                color: var(--olive) !important;
+                text-decoration: none;
+                border: 1px solid var(--olive);
+                border-radius: 4px;
+                transition: all 0.25s ease;
+            }
+            .btn-outline-olive:hover, .btn-outline-olive:focus { background: var(--olive); color: var(--ivory) !important; }
+            .back-home { text-align: center; padding: 50px 20px; background: var(--olive); }
+            .back-home p { color: rgba(247,243,234,0.78); margin-bottom: 14px; }
+            .back-home h2 { color: var(--ivory); font-weight: 400; }
+            footer { background: var(--ivory); border-top: 1px solid var(--line); }
+            footer a { color: var(--muted) !important; text-decoration: none; }
+            footer a:hover, footer a:focus { color: var(--olive) !important; }
+            .form-control, .form-select { border: 1px solid rgba(62, 71, 61, 0.28); border-radius: 0; background: rgba(255,255,255,0.5); padding: 11px 12px; }
+            .form-control:focus, .form-select:focus { border-color: var(--champagne); box-shadow: 0 0 0 0.15rem rgba(166,139,97,0.15); }
+        </style>
+    </head>
+    <body>
+        <div class="container-fluid p-0">
+            <header>
+                <nav class="navbar navbar-expand-sm">
+                    <a class="navbar-brand" href="index.html">Gulf Inn Resort</a>
+                    <ul class="navbar-nav">
+                        <li class="nav-item"><a class="nav-link" href="contact.html">Contact Us</a></li>
+                        <li class="nav-item"><a class="nav-link" href="rooms.html">Rooms</a></li>
+                        <li class="nav-item"><a class="nav-link" href="amenities.html">Amenities</a></li>
+                        <li class="nav-item"><a class="nav-link" href="booking.html">Booking</a></li>
+                    </ul>
+                </nav>
+            </header>
+            <main>
+                <section class="page-shell section-stone">
+                    <div class="container">
+                        <div class="hero-copy">
+                            <span class="eyebrow">Contact</span>
+                            <h1>Let's make your stay personal.</h1>
+                            <p>For reservations, special requests, celebrations or general enquiries, send a note and the Gulf Inn Resort team will respond with the next steps.</p>
+                            <div class="rule"></div>
+                        </div>
+                    </div>
+                </section>
+                <section class="section-block">
+                    <div class="container">
+                        <div class="row g-5">
+                            <div class="col-lg-5">
+                                <span class="eyebrow">Guest Team</span>
+                                <h2 class="fw-normal">A quiet conversation can plan a lot.</h2>
+                                <p>Tell us what matters most about your visit. The form is ready for your own backend or submission logic later.</p>
+                                <div class="mt-4">
+                                    <p class="mb-2"><strong>Email</strong><br/><span class="text-secondary">reservations@gulfinnresort.example</span></p>
+                                    <p class="mb-2"><strong>Telephone</strong><br/><span class="text-secondary">+971 4 000 0000</span></p>
+                                    <p><strong>Hours</strong><br/><span class="text-secondary">Daily &middot; 08:00&ndash;22:00</span></p>
+                                </div>
+                            </div>
+                            <div class="col-lg-7">
+                                <div class="content-card">
+                                    <form>
+                                        <div class="row g-3">
+                                            <div class="col-md-6">
+                                                <label class="form-label" for="name">Name</label>
+                                                <input class="form-control" id="name" placeholder="Your name" type="text"/>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label class="form-label" for="email">Email</label>
+                                                <input class="form-control" id="email" placeholder="you@example.com" type="email"/>
+                                            </div>
+                                            <div class="col-12">
+                                                <label class="form-label" for="subject">Enquiry type</label>
+                                                <select class="form-select" id="subject">
+                                                    <option>Reservation</option>
+                                                    <option>Stay experience</option>
+                                                    <option>Private event</option>
+                                                    <option>General enquiry</option>
+                                                </select>
+                                            </div>
+                                            <div class="col-12">
+                                                <label class="form-label" for="message">Message</label>
+                                                <textarea class="form-control" id="message" placeholder="Tell us a little about your stay" rows="6"></textarea>
+                                            </div>
+                                            <div class="col-12">
+                                                <button class="btn-olive" type="submit">Send Enquiry</button>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="back-home">
+                    <h2>Or continue exploring.</h2>
+                    <p>Rooms, amenities and experiences are only a step away.</p>
+                    <a class="btn-outline-olive" href="index.html" style="color: var(--ivory) !important; border-color: rgba(247,243,234,0.6);">Return Home</a>
+                </section>
+            </main>
+            <footer class="pt-5 pb-4">
+                <div class="container">
+                    <div class="row g-4 align-items-start">
+                        <div class="col-md-5">
+                            <span class="eyebrow">Gulf Inn Resort</span>
+                            <h3 class="fw-normal">A quieter way to stay.</h3>
+                            <p class="text-secondary">A contemporary luxury experience in Dubai shaped around comfort, privacy and seamless hospitality.</p>
+                        </div>
+                        <div class="col-md-3">
+                            <h4 class="h6 mb-3">Explore</h4>
+                            <div class="d-grid gap-2 small">
+                                <a href="rooms.html">Rooms &amp; Suites</a>
+                                <a href="amenities.html">Amenities</a>
+                                <a href="booking.html">Booking</a>
+                                <a href="discovermore.html">Discover More</a>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <h4 class="h6 mb-3">Connect</h4>
+                            <p class="small text-secondary mb-3">For reservations and enquiries, our guest team is available throughout the day.</p>
+                            <a class="btn-outline-olive" href="contact.html">Contact Us</a>
+                        </div>
+                    </div>
+                    <hr class="my-4" style="border-color: rgba(62,71,61,0.18);"/>
+                    <div class="d-flex flex-column flex-md-row justify-content-between gap-2 small text-secondary">
+                        <span>&copy; 2026 Gulf Inn Resort</span>
+                        <a href="index.html">Return to Home</a>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </body>
+</html>

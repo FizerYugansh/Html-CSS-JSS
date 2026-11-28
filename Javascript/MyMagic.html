@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Magic World Labs</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"> 
+    <style>
+                :root {
+                --ivory: #F7F3EA;
+                --stone: #E8E3D8;
+                --sage: #DCE4DC;
+                --olive: #3E473D;
+                --charcoal: #252724;
+                --muted: #4F554D;
+                --muted-2: #6B7169;
+                --champagne: #A68B61;
+                --line: rgba(62, 71, 61, 0.18);}
+        body{
+            background: linear-gradient(135deg, black, navy);
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+        h1,h3{
+             color:var(--champagne) ;
+        }
+        p{
+            color: var(--sage);
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container py-4 px-3">
+        <h1 class="mb-1">My Magic Word Lab</h1>
+        <p class="mb-4">Discover types,  switch them, find and swap words and catch sneaky errors</p>
+        <div class="col-12">
+            <div class="card mb-4">
+            <div class="card-body">
+                <h3 class="card-title">
+                    What Type is It?
+                </h3>
+                
+                <button class="btn btn-warning" onclick="checkTypes()">Reveal the Types</button>
+                <div id="typeResult" class="box p-3 mt-3 rounded" >Press the Buttons to reveal the secret types</div>
+            </div>
+            </div>
+        </div>
+        
+        <div class="col-12">
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h3 class="card-title">Switch The types</h3>
+                    <input id="numIn" c;ass="form-control mb-2" placeholder="Type any number here">
+                    <button class="btn btn-warning" onclick="toStr()">Turn into Text</button>
+                    <button class="btn btn-warning" onclick="toNum()">Turn into Number</button>
+                    <div id="convResult" class="box p-3 mt-3 rounded">Type a number above and press the button!</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12">
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h3 class="card-title">Find and Swap a word</h3>
+                    <input id="findW" class="form-control mb-2" placeholder="Word to find">
+                    <input id="swapW" class="form-control mb-2" placeholder="Swap it With">
+                    <button class="btn btn-warning" onclick="doSearch()">Find it!</button>
+                    <button class="btn btn-warning" onclick="doReplace()">Swap it!</button>
+                    <div id="srResult" class="box p-3 mt-3 rounded">Sentence: "The Dragon flew over the big castle."</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12">
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h3 class="card-title">Check the Error</h3>
+                    <input id="divIn" class="form-control mb-2" placeholder="Divide 100 by this - try a number or typesomething silly!">
+                    <button class="btn btn-warning" onclick="trySafe()">Try It !</button>
+                    <div id="errResult" class="box p-3 mt-3 rounded">Type a number or something silly and see what happens !</div>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        var sent="The dragon flew over the big castle"
+        function checkTypes(){
+            document.getElementById("typeResult").innerText="Score 42- type: " + typeof 42 
+             + "Name-Yugansh    -Type: "+ typeof "Yugansh"  
+             + "game over True -Type: " + typeof true
+        }
+        function toStr() {
+            var v = document.getElementById("numIn").value;
+            document.getElementById("convResult").innerHTML =
+            "String(" + v + ") = '" + String(v) + "' - now it is a: " + typeof String(v);
+        }
+
+function toNum() {
+var v = document.getElementById("numIn").value;
+document.getElementById("convResult").innerHTML =
+"Number('" + v + "') = " + Number(v) + " - now it is a: " +
+typeof Number(v);
+                  }
+
+function doSearch() { 
+    var w = document.getElementById("findW").value; 
+    var p = sent.search(w); 
+    document.getElementById("srResult").innerHTML = p === -1 ? "'" + w + "' is not in the sentence - try another word!" : "Found '" + w + "' hiding at position " + p + "!";
+}
+function doReplace(){
+    var w = document.getElementById("findW").value; 
+    var y = document.getElementById("swapW").value;
+    var x = sent.replace(w, y); 
+    document.getElementById("srResult").innerHTML = "Sentence after swap: " + x;
+}
+
+function trySafe() {
+    
+    try{
+        const v = document.getElementById("divIn").value;
+        if (isNaN(v)||v==="") {
+            throw "Please enter a valid number.";
+        }
+        const result = 100 / Number(v);
+        document.getElementById("errResult").innerHTML = `100 divided by ${v} = ${result}`;
+    }
+        catch (err) {
+            document.getElementById("errResult").innerHTML = `Error: ${err}`;
+            return;
+        }
+    }
+
+
+    </script>
+</body>
+</html>

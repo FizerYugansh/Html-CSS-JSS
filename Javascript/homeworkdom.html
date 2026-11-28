@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Digital Zoo Manager</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: aliceblue;
+      text-align: center;
+      color: #222222;
+    }
+
+    h1 {
+      color: darkgreen;
+    }
+
+    #zoo {
+      width: 420px;
+      border: 3px solid darkgreen;
+      border-radius: 12px;
+      background-color: white;
+      margin: 20px auto;
+      padding: 15px;
+    }
+
+    .zone {
+      border: 2px solid seagreen;
+      border-radius: 8px;
+      margin: 10px;
+      padding: 12px;
+      background-color: #f0fff0;
+      text-align: left;
+    }
+
+    .animal {
+      font-weight: bold;
+      color: darkorange;
+    }
+
+    button {
+      background-color: darkgreen;
+      color: white;
+      border: none;
+      border-radius: 20px;
+      padding: 10px 22px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    #output {
+      width: 420px;
+      border: 2px dashed darkgreen;
+      border-radius: 10px;
+      background-color: #ffffff;
+      margin: 20px auto;
+      padding: 12px;
+      text-align: left;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>My Digital Zoo Manager</h1>
+
+  <p>
+    Use JavaScript and the DOM to explore animals, zones, parent nodes,
+    child nodes, and sibling nodes.
+  </p>
+
+  <div id="zoo">
+
+    <div class="zone" id="lionZone">
+      <h2>Lion Zone</h2>
+      <p>Animal: <span class="animal">Lion</span></p>
+    </div>
+
+    <div class="zone" id="elephantZone">
+      <h2>Elephant Zone</h2>
+      <p>Animal: <span class="animal">Elephant</span></p>
+    </div>
+
+    <div class="zone" id="pandaZone">
+      <h2>Panda Zone</h2>
+      <p>Animal: <span class="animal">Panda</span></p>
+    </div>
+
+  </div>
+
+  <button onclick="manageZoo()">Manage Zoo</button>
+
+  <div id="output">
+    Zoo information will appear here.
+  </div>
+
+  <script>
+    function manageZoo(){
+        // Selecting the elements from the webpage
+        var zoo=document.getElementById("zoo");
+        var lionZone=document.getElementById("lionZone");
+        var elephantZone=document.getElementById("elephantZone");   
+        var pandaZone=document.getElementById("pandaZone");
+        var output=document.getElementById("output");
+        // The DOM Tree: zoo is the parent container of all animal zones
+        var parentNode=zoo.parentNode.id;
+        // Parent, Child, and Sibling Nodes
+        var firstChildZone=zoo.children[0].id;
+        var secondChildZone=zoo.children[1].id;
+        var thirdChildZone=zoo.children[2].id;
+        var nextSiblingZone=lionZone.nextElementSibling.id;
+        var previousSiblingZone=elephantZone.previousElementSibling.id;
+        // types of elements
+        var elementNodeType=lionZone.nodeType;
+        var textNodeType=lionZone.firstChild.nodeType;
+        // Displaying the information in the output div
+        lionZone.style.backgroundColor="lightyellow";
+        elephantZone.style.backgroundColor="lightblue";
+        pandaZone.style.backgroundColor="lightgreen";
+        lionZone.querySelector("h2").innerHTML="Updated Lion Zone";
+        elephantZone.querySelector("h2").innerHTML="Updated Elephant Zone";
+        pandaZone.querySelector("h2").innerHTML="Updated Panda Zone";
+        output.innerHTML=
+        "<strong>DOM Tree Information :</strong><br>" +
+        "Parent Node of Zoo: " + parentNode + "<br>" +
+        "First Child Zone: " + firstChildZone + "<br>" +
+        "Second Child Zone: " + secondChildZone + "<br>" +
+        "Third Child Zone: " + thirdChildZone + "<br>" +
+        "Next Sibling Zone of Lion Zone: " + nextSiblingZone + "<br>" +
+        "Previous Sibling Zone of Elephant Zone: " + previousSiblingZone + "<br>" +
+        "Node Type of Lion Zone: " + elementNodeType + "<br>" +
+        "Node Type of Text Node in Lion Zone: " + textNodeType + "<br>";
+        "<strong> DOM Updates :< /strong><br>" +
+        "The animal zone headings and background colours were updated using JavaScript.";
+    }
+
+
+  </script>
+
+</body>
+</html>

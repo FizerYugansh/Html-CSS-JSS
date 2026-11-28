@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Game Profile</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+    <style>
+        body{
+            background-color: lightcyan;
+            text-align: center;
+            overflow-x: hidden ;
+            padding:20px;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        h1{
+            color: navy;
+            font-weight: bold;
+        }
+        button{
+            border-radius: 20px !important; 
+            background:navy !important;
+            transition:ease-in-out;
+        }
+        button:hover{
+            transform: scale(1.1);
+        }
+        .slay div{
+            border: 1px solid navy;
+            border-radius: 10px;
+            padding: 10px;
+            margin:15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>My Game Profile</h1>
+        <button class="btn btn-primary" onclick="showProfile()">Show Profile</button>
+        <div class="slay">
+        <div >Name:<span id="Name"></span></div>
+        <div >Score:<span id="Score"></span></div>
+        <div>Top Score:<span id="TopScore"></span></div>
+        <div>Rank:<span id="Rank"></span></div>
+        <div>Greeting:<span id="Greeting"></span></div>
+        <div>Stars:<span id="Stars"></span></div>
+        <div>Bonus Level:<span id="Bonus-Level"></span></div>
+        <div>Team Level:<span id="Team-Name"></span></div>
+        </div>
+    </div>
+    <script>
+        function showProfile(){
+            var name="Yugansh"
+            var Score=75;
+            var TopScore=100;
+            var BonusLevel=null;
+            var team;
+
+            var isTopScore = Score == TopScore;
+            
+            var rank;
+            if(Score>=80){
+                rank="Gold"
+            }
+            else if(Score>=50){
+                rank="Silver"
+            }
+            else{
+                rank="Bronze"
+            }
+
+            let hour=new Date().getHours();
+            let greeting;
+            if(hour<12){
+                greeting="Good Morning";
+            }
+            else if(hour>=12){
+                greeting="Good Afternoon"
+            }
+            else{
+                greetings="Good Evening"
+            }
+            var stars="";
+            var count=0;
+            while (count<5){
+                stars= stars + "*";
+                count= count+1;
+            }
+            document.getElementById("Name").innerHTML=" My name is "+ name;
+            document.getElementById("Score").innerHTML=" My score is "+ Score;
+            document.getElementById("TopScore").innerHTML=TopScore;
+            document.getElementById("Rank").innerHTML=rank;
+            document.getElementById("Greeting").innerHTML=greeting;
+            document.getElementById("Stars").innerHTML=stars;
+            document.getElementById("Bonus-Level").innerHTML=BonusLevel;
+            document.getElementById("Team-Name").innerHTML=team;
+
+            
+        }
+    </script>
+</body>
+</html>

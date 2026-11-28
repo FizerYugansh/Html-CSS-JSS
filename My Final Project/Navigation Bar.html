@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navigation Bar</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        html{
+            scroll-behavior: smooth;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #1a1a1a;
+        }
+        .slay {
+            background-color: navy !important;
+            overflow-x: hidden;
+            position:sticky;
+            z-index: 1000;
+            display: flex;
+            align-items: center !important;
+        }
+
+         .navbar-brand {
+            margin-right: 14px;
+            letter-spacing: 1.5px;
+        }
+        .nav-link {
+            color: #ffffff;
+            transition: color 0.3s ease;
+            padding-left: 10px !important;
+            padding-right: 10px !important;
+            letter-spacing: 1px;
+            margin-right: 10px;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        .nav-link:hover {
+            color: #ff0000;
+        }
+        .nav-link::after {
+        content: "";
+        position: absolute;
+        left: 13px;
+        right: 13px;
+        bottom: 3px;
+        height: 1px;
+        background-color: #A68B61;
+        transform: scaleX(0);
+        transform-origin: center;
+        transition: transform 0.25s ease;
+        }
+
+    .nav-link:hover,
+    .nav-link:focus {
+        color: #ff0000 !important;
+    }
+
+    .nav-link:hover::after,
+    .nav-link:focus::after {
+        transform: scaleX(1);
+    }
+
+
+
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-sm container-fluid bg-dark navbar-dark sticky-top slay">
+        <a class="navbar-brand" href="#">♾️ Codingal</a>
+        <ul class="navbar-nav">
+
+            
+            <li class="nav-item">
+                <a class="nav-link" href="https://www.codingal.com/student/dashboard/">Home</a>
+            </li>
+
+
+            <li class="nav-item">
+                <a class="nav-link" href="https://www.codingal.com/about-us/">About</a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" href="https://www.codingal.com/contact-us/">Contact</a>
+            </li>
+
+        </ul>
+        
+    </nav>
+
+    <main>
+        <section class="py-5 text-center" style="background-color: #F7F3EA;;">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 col-md-6 col-lg-4">
+                    <h1 class="text-dark">Welcome to Codingal</h1>
+                    <p class="text-dark">Your one-stop platform for coding education and resources.</p>
+                    <img src="logo-with-text.svg" alt="Codingal Logo" class="img-fluid mt-3" style="max-width: 200px;">
+                    <button class="btn btn-primary mt-3 rounded-pill" onclick="showcaption()">Show Caption</button>
+                    <p id="caption"></p>
+                </div>
+
+                <div class="col-12 col-md-6 col-lg-4">
+                    <h1 class="text-dark">Owner of Codingal</h1>
+                    <p class="text-dark">Meet the owner of Codingal- Vivek Prakash</p>
+                    <img src="images.jpeg" alt="Codingal Owner" class="img-fluid mt-3" style="max-width: 200px;">
+                    <button class="btn btn-primary mt-3 rounded-pill" onclick="showOwnerCaption()">Show Caption</button>
+                    <p id="ownerCaption"></p>
+                </div>
+            </div>
+        </div>
+    </section>
+    </main>
+
+    <script>
+        function showcaption() {
+            document.getElementById("caption").innerText = "Codingal is a platform for coding education.";
+        }
+
+        function showOwnerCaption() {
+            document.getElementById("ownerCaption").innerText = "Vivek Prakash is the owner of Codingal.";
+        }
+    </script>
+
+</body>
+</html>

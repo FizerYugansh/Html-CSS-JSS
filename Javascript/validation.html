@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Validation in Html</title>
+</head>
+<body>
+    <h1>Lucky Draw</h1>
+    <input id="name" type="text" placeholder="Enter your name" required>
+    <br>
+    <input id="guess_num" type="number" placeholder="Enter your number from 1-5" min="1" max="5" required>
+    <p id="msg__name"></p>
+    <p id="msg__guess"></p>
+    <button onclick="slay()">Try My luck</button>
+    <p id="result"></p>
+    <p id="timer"></p>
+
+    <script>
+        var seconds=0;
+        setInterval(function(){
+            seconds= seconds+1;
+            document.getElementById("timer").textContent="You have been here for " + seconds +" seconds"
+        },1000)
+        function slay(){
+            var name=document.getElementById("name").value;
+            var num=document.getElementById("guess_num").value;
+            var ok=true;
+            if (name=="")
+        {
+            alert("Enter your name!!!!");
+            document.getElementById("msg__name").innerHTML="Enter your name to try your luck!!!!!!";
+            document.getElementById("msg__name").style.color="red";
+            ok=false;
+        }
+        else{
+            document.getElementById("msg__name").innerHTML="Ohh, nice name!!!";
+            document.getElementById("msg__name").style.color="green";
+            
+        }
+            if (num=="") 
+        {
+            
+            alert("Enter your number!!!!");
+            document.getElementById("msg__guess").innerHTML="Enter your number to try your luck!!!!!!";
+            document.getElementById("msg__guess").style.color="red";
+            ok=false;
+        }
+        else {
+            document.getElementById("msg__guess").innerHTML="Ohh, nice choice, guess is saved!!!";
+            document.getElementById("msg__guess").style.color="green";
+            
+        }
+
+        if(ok==true){
+            var lucky=Math.floor(Math.random()*5)+1;
+            if(num==lucky){
+                document.getElementById("result").textContent="You win! " + name + "! The lucky number was " + lucky + " !";
+                document.getElementById("result").style.color="green"
+            }
+            else{
+                document.getElementById("result").innerHTML="You are very close to the number"
+                document.getElementById("result").style.color="blue"
+            }
+        }
+
+        }
+    </script>
+</body>
+</html>

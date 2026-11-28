@@ -1,0 +1,90 @@
+    @keyframes videoReveal {
+        from {
+            opacity: 0;
+            transform: scale(0.97) translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+    }
+
+    @keyframes captionRise {
+        from {
+            opacity: 0;
+            transform: translate(-50%, 15px);
+        }
+        to {
+            opacity: 1;
+            transform: translate(-50%, 0);
+        }
+    }
+
+    @keyframes heroFadeUp {
+        from {
+            opacity: 0;
+            transform: translateY(25px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @media (max-width: 768px) {
+        .navbar {
+            justify-content: flex-start;
+            padding-left: 12px;
+            padding-right: 12px;
+        }
+
+        .navbar-brand {
+            margin-right: 14px;
+            letter-spacing: 1.5px;
+        }
+
+        .nav-link {
+            padding-left: 10px !important;
+            padding-right: 10px !important;
+        }
+
+        .nav-link::after {
+            left: 10px;
+            right: 10px;
+        }
+
+        .content {
+            padding: 20px 12px;
+        }
+
+        .video-caption {
+            max-width: calc(100% - 24px);
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+    }
+    </style>
+</head>
+<body>
+    <!-- Your existing HTML body stays unchanged -->
+
+    <!-- Place this script right before your closing </body> tag in index.html -->
+    <script>
+        const cards = document.querySelectorAll('.card');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.classList.add('is-visible');
+                    }, index * 150); // Staggers each card slightly
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.15 });
+
+        cards.forEach(card => observer.observe(card));
+    </script>
+</body>
+</html>
+Use code with caution.
+Would you like to add any extra interactive effects to index.html, such as a full-screen welcome curtain that slides away when the page opens, or smooth fade-in animations for your Suites and Residences sections below the cards?

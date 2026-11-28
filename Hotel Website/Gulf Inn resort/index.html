@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gulf Inn Resort</title>
+    <link rel="icon" type="image/png" href="images.jpeg" class="logo">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+    /* Gulf Inn Resort palette + smooth scrolling */
+    html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 76px;
+    }
+    /* Full-Screen Intro Curtain (index.html ONLY) */
+#intro-curtain {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: black; /* Matches your resort dark olive theme */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    transition: transform 0.9s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.9s ease;
+}
+
+#intro-curtain.hide-curtain {
+    transform: translateY(-100%);
+    pointer-events: none;
+}
+
+.intro-title {
+    color: white !important; /* Warm cream text */
+    font-size: 2.2rem;
+    font-weight: 600;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    margin: 0;
+    opacity: 0;
+    animation: titleEntrance 1.2s ease-out 0.2s forwards;
+}
+
+.intro-line {
+    width: 0;
+    height: 2px;
+    background-color: #A68B61; /* Resort gold accent */
+    margin-top: 14px;
+    animation: lineExpand 1s ease-out 0.6s forwards;
+}
+
+@keyframes titleEntrance {
+    from {
+        opacity: 0;
+        letter-spacing: 12px;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        letter-spacing: 6px;
+        transform: translateY(0);
+    }
+}
+
+@keyframes lineExpand {
+    from {
+        width: 0;
+    }
+    to {
+        width: 120px;
+    }
+}
+
+
+    body {
+        background-color: #F7F3EA;
+        color: #252724;
+        font-family: Arial, sans-serif;
+        line-height: 1.6;
+        overflow-x: hidden;
+    }
+
+    img, video {
+        max-width: 100%;
+        height: auto;
+    }
+
+    /* Premium neutral palette */
+    h1, h2, h3, h4, h5, h6 {
+        color: #252724;
+    }
+
+    p {
+        color: #4F554D;
+    }
+
+    .text-dark {
+        color: #252724 !important;
+    }
+
+    .text-secondary {
+        color: #6B7169 !important;
+    }
+
+    .bg-light {
+        background-color: #E8E3D8 !important;
+    }
+
+    
+
+    .navbar {
+        background-color: rgba(247, 243, 234, 0.96);
+        justify-content: center;
+        display: flex;
+        flex-wrap: nowrap;
+        padding: 10px 18px;
+        border-bottom: 1px solid rgba(62, 71, 61, 0.18);
+        box-shadow: 0 2px 14px rgba(37, 39, 36, 0.06);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+    }
+
+    header {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+    }
+
+    .navbar-brand {
+        color: #252724 !important;
+        font-size: 1.15rem;
+        font-weight: 600;
+        letter-spacing: 2px;
+        white-space: nowrap;
+        margin-right: 28px;
+        flex-shrink: 0;
+    }
+
+    .navbar-nav {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        gap: 8px;
+        overflow-x: auto;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+    }
+
+    .navbar-nav::-webkit-scrollbar {
+        display: none;
+    }
+
+    .nav-link {
+        position: relative;
+        color: #4F554D !important;
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 1.4px;
+        text-transform: uppercase;
+        padding: 8px 13px !important;
+        white-space: nowrap;
+        transition: color 0.25s ease;
+    }
+
+    .nav-link::after {
+        content: "";
+        position: absolute;
+        left: 13px;
+        right: 13px;
+        bottom: 3px;
+        height: 1px;
+        background-color: #A68B61;
+        transform: scaleX(0);
+        transform-origin: center;
+        transition: transform 0.25s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link:focus {
+        color: #3E473D !important;
+    }
+
+    .nav-link:hover::after,
+    .nav-link:focus::after {
+        transform: scaleX(1);
+    }
+
+    .Video-section {
+        position: relative;
+        background: #E8E3D8;
+        text-align: center;
+        color: #252724;
+        padding: 50px 20px;
+    }
+
+    .video-container video {
+        position: relative;
+        border: 2px solid #7A8178;
+        border-radius: 10px;
+    }
+
+    .video-caption {
+        position: absolute;
+        bottom: -50px;
+        left: 50%;
+        transform: translateX(-50%);
+        background-color: rgba(37, 39, 36, 0.82);
+        color: #F7F3EA;
+        padding: 8px 18px;
+        border-radius: 6px;
+        font-size: 1rem;
+        letter-spacing: 0.5px;
+        backdrop-filter: blur(4px);
+        white-space: nowrap;
+        pointer-events: none;
+    }
+
+    .content {
+        margin-top: 20px;
+        padding: 20px;
+    }
+
+    .discover {
+        display: inline-block;
+        margin-top: 10px;
+        padding: 10px 20px;
+        background-color: #3E473D;
+        color: #F7F3EA;
+        text-decoration: none;
+        border: 1px solid #3E473D;
+        border-radius: 4px;
+        width: 200px;
+        text-align: center;
+        transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .discover:hover,
+    .discover:focus {
+        background-color: #A68B61;
+        border-color: #A68B61;
+        color: #FFFFFF;
+    }
+
+    .explore-section {
+        background: #DCE4DC;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .card img {
+        width: 100%;
+        height: 300px;
+        object-fit: cover;
+        display: block;
+    }
+
+    .card {
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        background-color: transparent !important;
+    }
+
+    .card-title {
+        font-size: 1.5rem;
+        font-weight: bold;
+        margin-bottom: 10px;
+        color: #252724;
+    }
+
+    .video-container {
+        position: relative;
+        display: inline-block;
+        width: 100%;
+        max-width: 1100px;
+        margin: 0 auto;
+    }
+
+    .btn-dark {
+        background-color: #3E473D !important;
+        border-color: #3E473D !important;
+        color: #F7F3EA !important;
+    }
+
+    .btn-dark:hover,
+    .btn-dark:focus {
+        background-color: #A68B61 !important;
+        border-color: #A68B61 !important;
+    }
+
+    .btn-outline-dark {
+        color: #3E473D !important;
+        border-color: #3E473D !important;
+    }
+
+    .btn-outline-dark:hover,
+    .btn-outline-dark:focus {
+        background-color: #3E473D !important;
+        color: #F7F3EA !important;
+    }
+
+    footer.bg-white {
+        background-color: #F7F3EA !important;
+    }
+
+    footer a:hover,
+    footer a:focus {
+        color: #3E473D !important;
+    }
+
+    hr {
+        border-color: rgba(62, 71, 61, 0.25) !important;
+    }
+
+    .modal-content {
+        background-color: #F7F3EA;
+        color: #252724;
+        border: 1px solid rgba(62, 71, 61, 0.18);
+    }
+
+    @media (max-width: 768px) {
+        .navbar {
+            justify-content: flex-start;
+            padding-left: 12px;
+            padding-right: 12px;
+        }
+
+        .navbar-brand {
+            margin-right: 14px;
+            letter-spacing: 1.5px;
+        }
+
+        .nav-link {
+            padding-left: 10px !important;
+            padding-right: 10px !important;
+        }
+
+        .nav-link::after {
+            left: 10px;
+            right: 10px;
+        }
+
+        .content {
+            padding: 20px 12px;
+        }
+
+        .video-caption {
+            max-width: calc(100% - 24px);
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+    }
+    .btn-liquid {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 34px;
+  border-radius: 999px;
+  border: 1px solid rgba(44, 42, 41, 0.4);
+  background-color: transparent;
+  color: #2C2A29;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  overflow: hidden; /* Keeps the rising fill inside the pill curve */
+  z-index: 1;
+  transition: color 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.25s ease-in-out;
+}
+
+/* The rising fill layer */
+.btn-liquid::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: #A68B61;
+  border-radius: 999px;
+  transform: translateY(102%);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: -1;
+}
+
+.btn-liquid:hover {
+  color: white;
+  border-color: #A68B61;
+  transform: scale(1.05);
+}
+.btn-liquid:hover::before {
+  transform: translateY(0);
+}
+    </style>
+</head>
+<body>
+
+    <div id="intro-curtain">
+        <h1 class="intro-title">Gulf Inn Resort</h1>
+        <div class="intro-line"></div>
+    </div>
+
+
+<div class="container-fluid p-0">
+    <header>
+        <nav class="navbar navbar-expand-sm">
+            <a class="navbar-brand" href="#">Gulf Inn Resort</a>
+            <ul class="navbar-nav">
+                <li class="nav-item"><a class="nav-link" href="contact.html">Contact Us</a></li>
+                <li class="nav-item"><a class="nav-link" href="rooms.html">Rooms</a></li>
+                <li class="nav-item"><a class="nav-link" href="amenities.html">Amenities</a></li>
+                <li class="nav-item"><a class="nav-link" href="booking.html">Booking</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Video Banner Section -->
+        <section class="Video-section">
+            <div class="video-container">
+                <video width="640" height="360" controls autoplay muted>
+                    <source src="1000010400.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <p class="video-caption">Experience Gulf Inn Resort in Dubai.</p>
+            </div>
+
+            <div class="content">
+                <h2>Welcome to Gulf Inn Resort</h2>
+                <a href="discovermore.html" target="_blank" class="btn-liquid">Discover More</a>
+            </div>
+        </section>
+
+        <!-- Side-by-Side Cards Container -->
+        <section class="explore-section">
+            <div class="cards-grid">
+            <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="card">
+                        <div class="card-title" style="text-align: center;">Explore Gulf Inn Resort</div>
+                        <div class="card-body">
+                            <img src="146959209.jpg" alt="Gulf Inn Resort Interior">
+                            <p>Discover the world of Gulf Inn Resort, where modern comfort meets exceptional hospitality in the heart of Dubai.</p>
+                            <a href="discovermore.html" target="_blank" class="btn-liquid">Discover More</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="card">
+                        <div class="card-title" style="text-align: center;">Explore Gulf Inn Resort</div>
+                        <div class="card-body">
+                            <img src="images (1).jpeg" alt="Gulf Inn Resort Exterior">
+                            <p>Discover the world of Gulf Inn Resort, where modern comfort meets exceptional hospitality in the heart of Dubai.</p>
+                            <a href="discovermore.html" target="_blank" class="btn-liquid">Discover More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            </div>
+            </div>
+                
+            <section class="px-3 py-5 bg-light">
+            <div class="container">
+
+                <div class="text-center mb-5">
+                <h3>Resort Experiences</h3>
+                <p>Across Gulf Inn Resort, discover new and noteworthy experiences that provide an authentic connection to Dubai and its surroundings.</p>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <img src="thumb_10203940_cover_header.jpeg" alt="City journey with Gulf Inn Resort">
+                        <br>
+                        <span class="caption">CITY ADVENTURES</span>
+                        <h3>Dubai Heritage Journey</h3>
+                        <p>Explore historic districts, vibrant souks, and the magnificent city skyline.</p>
+                        <a href="discovermore.html" class="btn-liquid">Discover More</a>
+                    </div>
+                    <br>
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <img src="6b7a48d20c347ee2730a15773e3acceb.jpg" alt="Culinary Exhibit">
+                        <br>
+                        <span class="caption">CULINARY &amp; DINING</span>
+                        <h3>Resort Exhibition &amp; Dining</h3>
+                        <p>Experience exquisite seasonal menus, international breakfast and cusines.</p>
+                        <a href="discovermore.html" class="btn-liquid">Discover More</a>
+                    </div>
+                    <br>
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <img src="images (2).jpeg" width="697" height="697" alt="Wellness">
+                        <br>
+                        <span class="caption">WELLNESS RETREATS</span>
+                        <h3>A Wellness Programme</h3>
+                        <p>Experience the gym, spa and meditation sessions designed to restore balance and calm.</p>
+                        <a href="discovermore.html" class="btn-liquid">Discover More</a>
+                    </div>
+                </div>
+            </div>
+            </section>
+        </section>
+        <hr>
+        <section class="text-center mb-4 bg-light py-5 px-20">
+        <div class="row g-5 justify-content-center">
+            <div class="col-12 col-md-6 col-lg-4">
+                <img src="146959209.jpg" alt="Gulf Inn Suites" width="462" height="288">
+                <div class="image-caption">Gulf Inn Suites</div>
+                <h5>Experience refined comfort at Gulf Inn Resort</h5>
+                <p>Spacious rooms and suites tailored for modern travelers. Each accommodation is shaped by our hallmarks: profound privacy, generous space, and convenient access to Dubai's top destinations.</p>
+                <a href="discovermore.html" class="btn-liquid">Discover More</a>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4">
+                <img src="138556120.jpg" alt="Gulf Inn Residences" width="462" height="288">
+                <div class="image-caption">Gulf Inn Residences</div>
+                <h5>Experience refined comfort at Gulf Inn Resort</h5>
+                <p>Spacious rooms and suites tailored for modern travelers. Each accommodation is shaped by our hallmarks: profound privacy, generous space, and convenient access to Dubai's top destinations.</p>
+                <a href="discovermore.html" class="btn-liquid">Discover More</a>
+            </div>
+        </div>
+        </section>
+    </main>
+    <hr>
+    <!-- Footer Section -->
+<footer class="bg-white text-dark pt-5 pb-4">
+    <div class="container">
+        
+        <!-- Get Inspired / Newsletter Section -->
+        <div class="row align-items-center mb-4">
+            <div class="col-lg-8 col-md-7 mb-3 mb-md-0">
+                <h2 class="h3 fw-normal mb-2">Get inspired</h2>
+                <p class="text-secondary small mb-0">To receive updates about exclusive experiences, events, new destinations and more, please register your interest.</p>
+            </div>
+            <div class="col-lg-4 col-md-5 text-md-end">
+                <a href="booking.html" class="btn-liquid">Sign Up</a>
+            </div>
+        </div>
+
+        <!-- Divider -->
+        <hr class="my-4 text-secondary opacity-25">
+
+        <!-- Main Footer Links Grid -->
+        <div class="row g-4 pt-2">
+            
+            <!-- More Information Column -->
+            <div class="col-lg-3 col-md-4">
+                <h3 class="h5 fw-normal mb-3">More information</h3>
+                <ul class="list-unstyled small text-secondary lh-lg mb-4">
+                    <li class="fw-bold text-dark mb-1">Gulf Inn Group</li>
+                    <li class="ps-2"><a href="#" class="text-secondary text-decoration-none">- Gulf Inn Resort</a></li>
+                    <li class="ps-2"><a href="#" class="text-secondary text-decoration-none">- Dining &amp; Lounge</a></li>
+                    <li class="ps-2"><a href="#" class="text-secondary text-decoration-none">- Wellness Spa</a></li>
+                    <li class="ps-2 mb-2"><a href="#" class="text-secondary text-decoration-none">- Events &amp; Meetings</a></li>
+                    <li><a href="#" class="text-secondary text-decoration-none">Gift Card</a></li>
+                    <li><a href="#" class="text-secondary text-decoration-none">Careers</a></li>
+                    <li><a href="#" class="text-secondary text-decoration-none">Leadership</a></li>
+                    <li><a href="#" class="text-secondary text-decoration-none">Sustainability</a></li>
+                    <li><a href="#" class="text-secondary text-decoration-none">Privacy Notice</a></li>
+                    <li><a href="#" class="text-secondary text-decoration-none">Cookie Policy</a></li>
+                    <li><a href="#" class="text-secondary text-decoration-none">Legal Notice</a></li>
+                    <li><a href="#" class="text-secondary text-decoration-none">Digital Accessibility</a></li>
+                    <li><a href="#" class="text-secondary text-decoration-none">Cookies Settings</a></li>
+                </ul>
+                <a href="contact.html" class="btn-liquid">Contact Us</a>
+            </div>
+
+            <!-- Destinations Section Column -->
+            <div class="col-lg-9 col-md-8">
+                <h3 class="h5 fw-normal mb-3">Destinations &amp; Locations</h3>
+                
+                <div class="row g-4">
+                    <!-- Column 1: Middle East -->
+                    <div class="col-lg-4 col-md-6">
+                        <h4 class="h6 fw-bold text-dark mb-2">Middle East &amp; UAE</h4>
+                        <ul class="list-unstyled small text-secondary lh-lg mb-4">
+                            <li><a href="#" class="text-secondary text-decoration-none">Gulf Inn Resort Al Nasr, Dubai</a></li>
+                            <li><a href="#" class="text-secondary text-decoration-none">Dubai International Airport (DXB) Proximity</a></li>
+                            <li><a href="#" class="text-secondary text-decoration-none">Oud Metha District, Dubai</a></li>
+                            <li><a href="#" class="text-secondary text-decoration-none">Downtown Dubai &amp; Burj Khalifa</a></li>
+                            <li><a href="#" class="text-secondary text-decoration-none">Dubai Marina &amp; JBR</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Column 2: Regional Hubs -->
+                    <div class="col-lg-4 col-md-6">
+                        <h4 class="h6 fw-bold text-dark mb-2">Regional Presence</h4>
+                        <ul class="list-unstyled small text-secondary lh-lg mb-0">
+                            <li><a href="#" class="text-secondary text-decoration-none">Abu Dhabi, United Arab Emirates</a></li>
+                            <li><a href="#" class="text-secondary text-decoration-none">Sharjah Cultural Hub, UAE</a></li>
+                            <li><a href="#" class="text-secondary text-decoration-none">Riyadh, Saudi Arabia</a></li>
+                            <li><a href="#" class="text-secondary text-decoration-none">Doha, Qatar</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Column 3: Global Partners -->
+                    <div class="col-lg-4 col-md-6">
+                        <h4 class="h6 fw-bold text-dark mb-2">Global Partnerships</h4>
+                        <ul class="list-unstyled small text-secondary lh-lg mb-0">
+                            <li><a href="#" class="text-secondary text-decoration-none">International Reservations</a></li>
+                            <li><a href="#" class="text-secondary text-decoration-none">Preferred Travel Partners</a></li>
+                            <li><a href="#" class="text-secondary text-decoration-none">Corporate Guest Portal</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</footer>
+</div>
+    <script>
+var curtain = document.getElementById('intro-curtain');
+
+if (sessionStorage.getItem('introPlayed') === 'true') {
+    curtain.style.display = 'none';
+} else {
+    sessionStorage.setItem('introPlayed', 'true');
+
+    // Lock scrolling while intro animation plays
+    document.body.style.overflow = 'hidden';
+
+    function hideIntroCurtain() {
+        curtain.classList.add('hide-curtain');
+        document.body.style.overflow = 'auto';
+
+        // Remove curtain from page after slide-up finishes
+        setTimeout(removeCurtain, 1000);
+    }
+
+    function removeCurtain() {
+        curtain.style.display = 'none';
+    }
+
+    // Wait 2.4 seconds (2400ms) for text animation, then reveal website
+    setTimeout(hideIntroCurtain, 2400);
+}
+
+
+    </script>
+</body>
+
+</body>
+</html>
