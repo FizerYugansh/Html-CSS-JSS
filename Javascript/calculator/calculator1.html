@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+body {
+    background-color: black;
+    font-family: Arial, sans-serif;
+    margin: 0;
+}
+
+#container {
+    background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url(https://img.magnific.com/premium-vector/pi-day-seamless-pattern-with-mathematical-constants-baked-pie-template-hand-drawn-illustration_2175-12164.jpg?semt=ais_hybrid&w=740&q=80);
+    min-height: 100vh;          /* Fills the exact screen height instead of 1000px */
+    display: flex;              /* Centers your calculator vertically & horizontally */
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+#calculator {
+    width: 320px;
+    padding: 20px;              /* Even cushion inside the calculator edges */
+    background-color: #f2f2f2;
+    border-radius: 15px;
+    box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.5);
+}
+
+#result {
+    height: 110px;
+    padding: 10px 15px;
+    margin: 15px 0px;        /* Clean gap between screen and buttons */
+    background-color: #e6e6e6;  /* Subtle screen tint so you can see the display area */
+    border-radius: 10px;
+}
+
+#history {
+    height: 30px;               /* Fits inside #result without pushing #output out */
+    color: #777777;
+    text-align: right;
+    font-size: 16px;
+}
+
+#output {
+    height: 60px;
+    text-align: right;
+    font-size: 32px;
+    font-weight: bold;
+}
+
+#keyboard {
+    display: grid;              /* Locks 4 columns permanently—no more wrapping bugs! */
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;                  /* Equal space between every button */
+    justify-items: center;
+}
+
+.operator, .number{
+    width: 55px;                /* Equal width + height = true circles */
+    height: 55px;
+    border-radius: 50%;
+    border: none;
+    font-size: 18px;
+    font-weight: bold;
+    background-color: #e0e0e0;
+}
+.operator:hover, .number:hover {
+    background-color: #d6d6d6;
+    cursor: pointer;
+}
+.operator:focus, .number:focus {
+    outline: none;
+}
+.operator:focus:active:hover, .number:focus:active:hover {
+    background-color: darkgray;
+}
+
+</style>
+</head>
+<body>
+    <div id="container">
+        <div id="calculator">
+        <div id="result">
+            <div id="history">
+                <p id="history-value"></p>
+            </div>
+
+            <div id="output">
+                <p id="output-value"></p>
+            </div>
+
+        </div>
+            <div id="keyboard">
+            <button class="operator" id="clear">C</button>
+            <button class="operator" id="backspace">CE</button>
+            <button class="operator" id="%">%</button>
+            <button class="operator" id="/">/</button>
+            <button class="number" id="7">7</button>
+            <button class="number" id="8">8</button>
+            <button class="number" id="9">9</button>
+            <button class="operator" id="*">*</button>
+            <button class="number" id="4">4</button>
+            <button class="number" id="5">5</button>
+            <button class="number" id="6">6</button>
+            <button class="operator" id="-">-</button>
+            <button class="number" id="1">1</button>
+            <button class="number" id="2">2</button>
+            <button class="number" id="3">3</button>
+            <button class="operator" id="+">+</button>
+            <button class="operator" id="decimal">.</button>
+            <button class="number" id="0">0</button>
+            <button class="operator" id="^">^</button>
+            <button class="operator" id="=">=</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
