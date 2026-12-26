@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Live Quote Box Demo</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light p-4">
+
+  <div class="container" style="max-width: 700px;">
+    <h2 class="mb-4">Auto Detailing Instant Quote</h2>
+
+    <div class="row g-4">
+      <!-- LEFT SIDE: Choices -->
+      <div class="col-md-7">
+        <label class="form-label fw-bold">1. Choose Wash Package</label>
+        <select id="packageSelect" class="form-select mb-3" onchange="updateQuote()">
+          <option value="0">-- Select a Package --</option>
+          <option value="50">Express Exterior Wash (AED 50)</option>
+          <option value="120">Interior + Exterior Detail (AED 120)</option>
+          <option value="250">Full Ceramic Polish (AED 250)</option>
+        </select>
+
+        <label class="form-label fw-bold">2. Extra Add-Ons</label>
+        <div class="form-check">
+          <input class="form-check-input" type="checkbox" id="engineAddon" value="40" onchange="updateQuote()">
+          <label class="form-check-label" for="engineAddon">Engine Bay Clean (+AED 40)</label>
+        </div>
+        <div class="form-check">
+          <input class="form-check-input" type="checkbox" id="waxAddon" value="30" onchange="updateQuote()">
+          <label class="form-check-label" for="waxAddon">Carnauba Wax (+AED 30)</label>
+        </div>
+      </div>
+
+      <!-- RIGHT SIDE: The Live Price / Quote Box -->
+      <div class="col-md-5">
+        <div class="card border-primary shadow-sm">
+          <div class="card-header bg-primary text-white fw-bold">
+            Live Quote Summary
+          </div>
+          <div class="card-body">
+            <p class="mb-1 text-muted">Selected Package:</p>
+            <h6 id="selectedName">None selected</h6>
+            <hr>
+            <p class="mb-1 text-muted">Estimated Total:</p>
+            <h3 class="text-success">AED <span id="totalPrice">0</span></h3>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function updateQuote() {
+      // 1. Grab the dropdown and convert its string value to a Number
+      const packageSelect = document.getElementById("packageSelect");
+      let total = Number(packageSelect.value);
+
+      // Grab the visible text of the chosen option (e.g., "Express Exterior Wash (AED 50)")
+      let chosenText = "None selected";
+
+if (total === 50) {
+  chosenText = "Express Exterior Wash";
+} else if (total === 120) {
+  chosenText = "Interior + Exterior Detail";
+} else if (total === 250) {
+  chosenText = "Full Ceramic Polish";
+}
+
+
+      // 2. Check if checkboxes are ticked (.checked is true or false)
+      const engineAddon = document.getElementById("engineAddon");
+      const waxAddon = document.getElementById("waxAddon");
+
+      if (engineAddon.checked) {
+        total += Number(engineAddon.value);
+      }
+      if (waxAddon.checked) {
+        total += Number(waxAddon.value);
+      }
+
+      // 3. Update the Live Quote Box on the page
+   if (packageSelect.value === "0") {
+  document.getElementById("selectedName").innerHTML = "None selected";
+} else {
+  document.getElementById("selectedName").innerHTML = chosenText;
+}
+
+      document.getElementById("totalPrice").innerHTML = total;
+    }
+  </script>
+
+</body>
+</html>
