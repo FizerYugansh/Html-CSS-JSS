@@ -1,0 +1,102 @@
+/* ---------- PART 1: typography for the whole page ---------- */
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #eef1f5;
+}
+
+/* ---------- PART 4: the app card with a box shadow ---------- */
+#app {
+  background-color: #ffffff;
+  width: 400px;
+  margin: 0 auto;
+  padding: 20px;
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- PART 2: text-transform on the title ---------- */
+#app-title {
+  text-transform: uppercase;
+  font-size: 24px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+/* ---------- PART 3: text-decoration underline on the labels ---------- */
+#balance-label,
+#amount-label{
+  text-decoration: underline;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 5px;
+}
+#balance {
+font-size: 32px;
+font-weight: bold;
+color: #1a3d6d;
+margin-top: 4px;
+}
+#amount {
+  width: 100%;
+  padding: 8px;
+  margin-bottom: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+#button-box{
+  align-self: center;
+  margin-top: 10px;
+}
+/* ---------- PART 5: shared button styling + box shadow ---------- */
+.action{
+  padding: 10px 20px;
+  margin: 5px;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
+}
+/* only the colour differs, so only the colour is written twice */
+.credit{
+  background-color: #4CAF50;
+  color: white;
+}
+.debit{
+  background-color: #f44336;
+  color: white;
+}
+.credit:hover{
+  background-color: darkgreen;
+}
+.debit:hover{
+  background-color: darkred;
+}
+.credit:focus{
+  outline: none;
+  box-shadow: 0px 0px 0px 3px rgba(76, 175, 80, 0.5);
+}
+.credit:active{
+  background-color: darkgreen;
+}
+.debit:focus{
+  outline: none;
+  box-shadow: 0px 0px 0px 3px rgba(244, 67, 54, 0.5);
+}
+.debit:active{
+  background-color: darkred;
+}
+.credit:hover:active{
+  background-color: darkgreen;
+}
+.debit:hover:active{
+  background-color: darkred;
+}
+
+/* ---------- PART 6: text-decoration line-through on the note ---------- */
+#note {
+  text-decoration: line-through;
+  font-size: 12px;
+  color: #888;
+  margin-top: 10px;
+  text-align: center;
+}
